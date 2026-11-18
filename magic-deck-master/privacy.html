@@ -47,7 +47,7 @@
     <a class="back" href="https://jonaspassarela.github.io/">← Jonas Passarela</a>
     <h1>Magic Deck Master — Privacy Policy / Política de Privacidade</h1>
     <p class="meta">Package / Pacote: <code>com.jpassarela.magicdeckmaster</code></p>
-    <p class="meta">Effective / Vigência: October 2026 / Outubro de 2026. Last updated / Última atualização: November 9, 2026 / 9 de novembro de 2026.</p>
+    <p class="meta">Effective / Vigência: October 2026 / Outubro de 2026. Last updated / Última atualização: November 15, 2026 / 15 de novembro de 2026.</p>
     <p class="meta">Developer / Desenvolvedor: Jonas Passarela. Contact / Contato: <a href="mailto:jonaspassarela@gmail.com">jonaspassarela@gmail.com</a></p>
   </header>
 
@@ -75,7 +75,7 @@
         <li><strong>No account required.</strong> You do not need to create an account, provide an email, or log in to use the app.</li>
         <li><strong>Your collection, decks, and scanner processing stay on your device.</strong> Your collection, decks, wishlist, and tags are saved locally on your device.</li>
         <li><strong>We do not operate servers that store your collection.</strong> We have no cloud servers or Firebase databases holding your inventory.</li>
-        <li><strong>No analytics or crash-reporting SDKs.</strong> The advertising SDK (Google AdMob) may process device identifiers (see section 5). We do not sell your data. Ads are displayed by Google AdMob.</li>
+        <li><strong>No analytics or crash reporting of our own.</strong> The app has no analytics or crash-reporting tool of its own. The advertising SDK (Google AdMob), included in the app, collects some data, such as device identifiers, approximate location (estimated from the IP address) and diagnostic information (see section 5). We do not sell your data. Ads are displayed by Google AdMob.</li>
       </ul>
     </div>
 
@@ -86,7 +86,7 @@
         <li><strong>Sem conta.</strong> Você não precisa criar conta, informar e-mail ou fazer login para usar o aplicativo.</li>
         <li><strong>Sua coleção, decks e o processamento do scanner ficam no aparelho.</strong> Sua coleção, decks, lista de desejos e tags ficam salvos localmente no seu aparelho.</li>
         <li><strong>Não operamos servidores que guardem a sua coleção.</strong> Não possuímos servidores na nuvem nem banco de dados Firebase guardando seu inventário.</li>
-        <li><strong>Sem SDKs de analytics ou de relatório de falhas.</strong> O SDK de anúncios (Google AdMob) pode processar identificadores do aparelho (ver seção 5). Não vendemos seus dados. Os anúncios são exibidos pelo Google AdMob.</li>
+        <li><strong>Sem analytics nem relatório de falhas próprios.</strong> O app não tem ferramenta própria de análise nem de relatório de falhas. O SDK de anúncios (Google AdMob), incluído no app, coleta alguns dados, como identificadores do aparelho, localização aproximada (estimada pelo IP) e informações de diagnóstico (ver seção 5). Não vendemos seus dados. Os anúncios são exibidos pelo Google AdMob.</li>
       </ul>
     </div>
   </section>
@@ -125,14 +125,14 @@
     <div class="lang" lang="en">
       <h3>English</h3>
       <p><strong>Local data.</strong> Your collection, decks, wishlist, and tags stay in your device's <code>IndexedDB</code> and <code>localStorage</code>. No account is used. Uninstalling the app or clearing app data erases everything from the device.</p>
-      <p><strong>Android backup.</strong> If Android's own backup is turned on for your Google account, Android may include the app's data in that backup and restore it when you reinstall the app. The developer has no access to this backup; it is managed by Google under your account settings (Android Settings &gt; Google &gt; Backup).</p>
+      <p><strong>Android backup.</strong> The app turns off Android's automatic backup: the app's data is not copied to your Google account's cloud backup. If you use a direct device-to-device transfer (Android 12 or later, by cable or local connection), Android itself may copy the app's data to the new device. The developer has no access to this transfer. To keep a copy of your collection, use the manual backup below.</p>
       <p><strong>Manual backup.</strong> Backup is manual. The app exports and imports a <code>.json</code> file that you store wherever you choose (including on Google Drive, on your own). The app <strong>does not</strong> connect to Google Drive.</p>
     </div>
 
     <div class="lang" lang="pt-BR">
       <h3>Português (Brasil)</h3>
       <p><strong>Dados locais.</strong> Sua coleção, decks, lista de desejos e tags ficam no <code>IndexedDB</code> e no <code>localStorage</code> do seu aparelho. Nenhuma conta é usada. Desinstalar o app ou limpar os dados do app apaga tudo do aparelho.</p>
-      <p><strong>Backup do Android.</strong> Se o backup do próprio Android estiver ativado na sua conta Google, o Android pode incluir os dados do app nesse backup e restaurá-los quando você reinstalar o app. O desenvolvedor não tem acesso a esse backup; ele é gerenciado pelo Google nas configurações da sua conta (Configurações do Android &gt; Google &gt; Backup).</p>
+      <p><strong>Backup do Android.</strong> O app desativa o backup automático do Android: os dados do app não são copiados para o backup da sua conta Google na nuvem. Se você usar a transferência direta de um aparelho para outro (Android 12 ou superior, por cabo ou conexão local), o próprio Android pode copiar os dados do app para o aparelho novo. O desenvolvedor não tem acesso a essa transferência. Para guardar uma cópia da sua coleção, use o backup manual abaixo.</p>
       <p><strong>Backup manual.</strong> O backup é manual. O app exporta e importa um arquivo <code>.json</code> que você guarda onde quiser (inclusive no Google Drive, por conta própria). O app <strong>não</strong> se conecta ao Google Drive.</p>
     </div>
   </section>
@@ -148,6 +148,7 @@
         <li><strong>Google Translate (translate.googleapis.com).</strong> Used only as a fallback to translate the text of a card. It receives that card text and your IP address. No collection, deck, or personal data is sent.</li>
         <li><strong>Exchange rate: Central Bank of Brazil (olinda.bcb.gov.br) and Frankfurter (api.frankfurter.dev).</strong> To estimate values in R$, the app asks for the US dollar exchange rate at most once every 12 hours: first the official PTAX rate from the Central Bank of Brazil and, if that fails, the European Central Bank rate published by Frankfurter. The request carries no personal, card, collection, or deck data; these services see only your IP address, as any website does. The rate and its date are stored on your device.</li>
         <li><strong>Google AdMob, Google Play services, and Google Play Billing.</strong> See section 5.</li>
+        <li><strong>Rating window (Google Play).</strong> From time to time, after you have used the app for a few days, it may ask you to rate it. The window is shown by Google Play: the rating and comment you write there are handled by Google Play, and the app does not receive them or know whether you rated. To decide when to ask, the app keeps only some dates and counts (of app opens and of requests) on your device, and whether you tapped "Rate the app". This information is not included in the app's backup file and is not sent anywhere by the app.</li>
         <li><strong>Prices.</strong> US$ prices come from Scryfall. Values in R$ are estimates calculated on your device with the latest exchange rate obtained as described above (or a fixed reference rate when none is available); they are not live store prices. The app does not query LigaMagic. If you tap a LigaMagic link or export your wishlist, your browser opens ligamagic.com.br and that site's own policies apply.</li>
       </ul>
     </div>
@@ -159,6 +160,7 @@
         <li><strong>Google Tradutor (translate.googleapis.com).</strong> Usado apenas como alternativa para traduzir o texto de uma carta. Recebe esse texto da carta e o seu endereço IP. Nenhum dado de coleção, de deck ou pessoal é enviado.</li>
         <li><strong>Câmbio: Banco Central do Brasil (olinda.bcb.gov.br) e Frankfurter (api.frankfurter.dev).</strong> Para estimar os valores em R$, o app consulta a cotação do dólar no máximo uma vez a cada 12 horas: primeiro a PTAX oficial do Banco Central do Brasil e, se ela falhar, a cotação do Banco Central Europeu publicada pelo Frankfurter. A consulta não leva nenhum dado pessoal, de cartas, de coleção ou de deck; esses serviços veem só o seu endereço IP, como qualquer site. A cotação e a data dela ficam guardadas no seu aparelho.</li>
         <li><strong>Google AdMob, serviços do Google Play e Google Play Billing.</strong> Veja a seção 5.</li>
+        <li><strong>Janela de avaliação (Google Play).</strong> De vez em quando, depois que você já usou o app por alguns dias, ele pode pedir que você o avalie. A janela é exibida pela Google Play: a nota e o comentário que você escrever nela são tratados pela Google Play, e o app não os recebe nem sabe se você avaliou. Para decidir quando pedir, o app guarda só no aparelho algumas datas e contagens (de aberturas e de pedidos) e se você tocou em "Avaliar o app". Essas informações não entram no arquivo de backup do app e não são enviadas pelo app a ninguém.</li>
         <li><strong>Preços.</strong> Os preços em US$ vêm da Scryfall. Os valores em R$ são estimativas calculadas no seu aparelho com a última cotação obtida como descrito acima (ou com uma taxa fixa de referência, quando não houver cotação); não são preços ao vivo de lojas. O app não consulta a LigaMagic. Se você tocar em um link da LigaMagic ou exportar sua lista de desejos, o seu navegador abre ligamagic.com.br e valem as políticas daquele site.</li>
       </ul>
     </div>
@@ -172,8 +174,8 @@
       <h3>English</h3>
       <ul>
         <li><strong>Free with ads.</strong> The free version shows a discreet adaptive banner at the bottom of the screen, served by Google AdMob. It is hidden in the Life Counter and in the Scanner. The app does not show interstitial or rewarded ads.</li>
-        <li><strong>Data processed by AdMob.</strong> To serve ads and prevent fraud, the Google AdMob SDK may process the Android Advertising ID (AD_ID), your IP address, basic device information (model, Android version, language), and ad interactions, under the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>. You can reset or delete your Advertising ID in Android Settings &gt; Google &gt; Ads.</li>
-        <li><strong>Consent.</strong> Where the law requires it (EEA and UK), the app asks for your consent before showing ads and lets you change that choice later in the app menu (privacy and ads options).</li>
+        <li><strong>Data processed by AdMob.</strong> To serve ads and prevent fraud, the Google AdMob SDK may process the Android Advertising ID (AD_ID), your IP address, basic device information (model, Android version, language), and ad interactions, under the <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google Privacy Policy</a>. You can reset or delete your Advertising ID in Android Settings &gt; Google &gt; Ads. This data is collected by the Google AdMob SDK, which is part of the app, and shared with Google for advertising, analytics and fraud prevention. According to Google, the SDK also collects app interactions (such as app launches and taps) and the app set ID, may use your IP address to estimate the approximate location of your device, and collects diagnostic information about the performance of the app and the SDK (such as launch time, how often the app stops responding, and energy use). This data is encrypted in transit. Magic Deck Master has no analytics or crash-reporting tool of its own, and the developer does not receive this data about individual users.</li>
+        <li><strong>Consent.</strong> Where the law requires it (EEA, UK and Switzerland), the app asks for your consent before showing ads and lets you change that choice later in the app menu (privacy and ads options).</li>
         <li><strong>PRO.</strong> You can optionally buy a one-time "Remove ads (PRO)" upgrade through Google Play Billing. There is no subscription. PRO only removes the ads; every feature is free. The developer never receives your card or payment data; Google Play handles the purchase. If you reinstall the app or change devices, use "Restore purchase" with the same Google account.</li>
         <li><strong>We do not sell your data.</strong></li>
       </ul>
@@ -183,8 +185,8 @@
       <h3>Português (Brasil)</h3>
       <ul>
         <li><strong>Gratuito com anúncios.</strong> A versão gratuita mostra um banner adaptativo discreto na parte de baixo da tela, exibido pelo Google AdMob. Ele fica oculto no Contador de Vida e no Scanner. O app não exibe anúncios intersticiais nem premiados.</li>
-        <li><strong>Dados processados pelo AdMob.</strong> Para exibir anúncios e evitar fraudes, o SDK do Google AdMob pode processar o ID de Publicidade do Android (AD_ID), o seu endereço IP, informações básicas do aparelho (modelo, versão do Android, idioma) e interações com os anúncios, conforme a <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Política de Privacidade do Google</a>. Você pode redefinir ou excluir o seu ID de Publicidade em Configurações do Android &gt; Google &gt; Anúncios.</li>
-        <li><strong>Consentimento.</strong> Onde a lei exige (EEA e Reino Unido), o app pede o seu consentimento antes de exibir anúncios e permite alterar essa escolha depois, no menu do app (opções de privacidade e anúncios).</li>
+        <li><strong>Dados processados pelo AdMob.</strong> Para exibir anúncios e evitar fraudes, o SDK do Google AdMob pode processar o ID de Publicidade do Android (AD_ID), o seu endereço IP, informações básicas do aparelho (modelo, versão do Android, idioma) e interações com os anúncios, conforme a <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Política de Privacidade do Google</a>. Você pode redefinir ou excluir o seu ID de Publicidade em Configurações do Android &gt; Google &gt; Anúncios. Esses dados são coletados pelo SDK do Google AdMob, que faz parte do app, e compartilhados com o Google para publicidade, análise e prevenção de fraudes. Segundo o Google, o SDK também coleta interações com o app (como abertura do app e toques) e o app set ID, pode usar o seu endereço IP para estimar a localização aproximada do aparelho e coleta informações de diagnóstico sobre o desempenho do app e do SDK (como tempo de abertura, quantas vezes o app para de responder e uso de energia). Esses dados são criptografados no envio. O Magic Deck Master não tem ferramenta própria de análise nem de relatório de falhas, e o desenvolvedor não recebe esses dados de cada pessoa.</li>
+        <li><strong>Consentimento.</strong> Onde a lei exige (EEE, Reino Unido e Suíça), o app pede o seu consentimento antes de exibir anúncios e permite alterar essa escolha depois, no menu do app (opções de privacidade e anúncios).</li>
         <li><strong>PRO.</strong> Você pode, se quiser, comprar uma vez o upgrade "Remover anúncios (PRO)" pelo Google Play Billing. Não há assinatura. O PRO só remove os anúncios; todos os recursos são gratuitos. O desenvolvedor nunca recebe dados do seu cartão ou de pagamento; a compra é tratada pelo Google Play. Se você reinstalar o app ou trocar de aparelho, use "Restaurar compra" com a mesma conta Google.</li>
         <li><strong>Não vendemos os seus dados.</strong></li>
       </ul>
@@ -215,7 +217,7 @@
     <div class="lang" lang="en">
       <h3>English</h3>
       <ul>
-        <li><strong>Data on your device.</strong> Go to Android Settings &gt; Apps &gt; Magic Deck Master &gt; Storage &gt; Clear data, or uninstall the app. Your collection and preferences are erased. If Android's backup is on, also manage or delete the backup in Android Settings &gt; Google &gt; Backup.</li>
+        <li><strong>Data on your device.</strong> Go to Android Settings &gt; Apps &gt; Magic Deck Master &gt; Storage &gt; Clear data, or uninstall the app. Your collection and preferences are erased.</li>
         <li><strong>Backup files.</strong> Delete the exported <code>.json</code> files from wherever you saved them.</li>
         <li><strong>Advertising ID and purchases.</strong> Reset your Advertising ID in Android Settings &gt; Google &gt; Ads. Purchase records are held by Google Play.</li>
         <li><strong>Account.</strong> Because we do not store your data on our servers, there is no account to delete. For privacy questions or to exercise your rights (LGPD/GDPR), write to <a href="mailto:jonaspassarela@gmail.com">jonaspassarela@gmail.com</a>. We answer within 30 calendar days.</li>
@@ -226,7 +228,7 @@
     <div class="lang" lang="pt-BR">
       <h3>Português (Brasil)</h3>
       <ul>
-        <li><strong>Dados no seu aparelho.</strong> Vá em Configurações do Android &gt; Apps &gt; Magic Deck Master &gt; Armazenamento &gt; Limpar dados, ou desinstale o app. Sua coleção e suas preferências são apagadas. Se o backup do Android estiver ativado, gerencie ou apague também o backup em Configurações do Android &gt; Google &gt; Backup.</li>
+        <li><strong>Dados no seu aparelho.</strong> Vá em Configurações do Android &gt; Apps &gt; Magic Deck Master &gt; Armazenamento &gt; Limpar dados, ou desinstale o app. Sua coleção e suas preferências são apagadas.</li>
         <li><strong>Arquivos de backup.</strong> Apague os arquivos <code>.json</code> exportados do lugar onde você os salvou.</li>
         <li><strong>ID de Publicidade e compras.</strong> Redefina o seu ID de Publicidade em Configurações do Android &gt; Google &gt; Anúncios. Os registros de compra ficam com o Google Play.</li>
         <li><strong>Conta.</strong> Como não guardamos seus dados em servidores nossos, não existe conta para excluir. Para dúvidas de privacidade ou para exercer seus direitos (LGPD/GDPR), escreva para <a href="mailto:jonaspassarela@gmail.com">jonaspassarela@gmail.com</a>. Respondemos em até 30 dias corridos.</li>
