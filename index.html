@@ -3,697 +3,332 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Jonas Passarela — Apps Android</title>
-  <meta name="description" content="Magic Deck Master: app gratuito para jogadores de Magic: The Gathering com coleção, montador de decks, scanner de cartas e contador de vida. Desenvolvido por Jonas Passarela.">
+  <meta name="color-scheme" content="dark light">
+  <title>Jonas Passarela — Sites para pequenos negócios e apps Android</title>
+  <meta name="description" content="Sites para o seu comércio, feitos para o celular, com botão de WhatsApp. E o app Magic Deck Master, na Google Play. Conheça meu trabalho.">
   <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://jonaspassarela.github.io/">
 
-  <meta property="og:title" content="Jonas Passarela — Apps Android">
-  <meta property="og:description" content="Magic Deck Master: app gratuito para jogadores de Magic: The Gathering com coleção, montador de decks, scanner de cartas e contador de vida. Desenvolvido por Jonas Passarela.">
+  <meta property="og:title" content="Jonas Passarela — Sites e apps Android">
+  <meta property="og:description" content="Sites para pequenos negócios e o app Magic Deck Master, na Google Play.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://jonaspassarela.github.io/">
+  <meta property="og:image" content="https://jonaspassarela.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Marca JP de Jonas Passarela, sites e apps Android.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jonas Passarela — Sites e apps Android">
+  <meta name="twitter:description" content="Sites para pequenos negócios e o app Magic Deck Master, na Google Play.">
+  <meta name="twitter:image" content="https://jonaspassarela.github.io/assets/img/og.png">
 
-  <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Jonas Passarela",
+      "url": "https://jonaspassarela.github.io/",
+      "image": "https://jonaspassarela.github.io/assets/img/jonas-passarela.webp",
+      "jobTitle": "Desenvolvedor de apps Android e sites",
+      "sameAs": [
+        "https://github.com/jonaspassarela",
+        "https://instagram.com/jppassarela"
+      ]
     }
-
-    :root[data-theme="dark"] {
-      --bg: #090a0f;
-      --bg-surface: #10121a;
-      --bg-card: #151824;
-      --bg-card-hover: #1b2030;
-      --bg-elevated: #1e2336;
-      --border: #222738;
-      --border-hover: #333a52;
-      --text: #f1f3f9;
-      --text-dim: #949eb8;
-      --text-muted: #5e6884;
-      --accent: #10b981;
-      --accent-hover: #34d399;
-      --accent-glow: rgba(16, 185, 129, 0.16);
-      --accent-subtle: rgba(16, 185, 129, 0.08);
-      --indigo: #6366f1;
-      --indigo-glow: rgba(99, 102, 241, 0.14);
-      --header-bg: rgba(9, 10, 15, 0.82);
-    }
-
-    :root[data-theme="light"] {
-      --bg: #f8fafc;
-      --bg-surface: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f8fafc;
-      --bg-elevated: #ffffff;
-      --border: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --text: #0f172a;
-      --text-dim: #475569;
-      --text-muted: #94a3b8;
-      --accent: #059669;
-      --accent-hover: #10b981;
-      --accent-glow: rgba(5, 150, 105, 0.15);
-      --accent-subtle: rgba(5, 150, 105, 0.07);
-      --indigo: #4f46e5;
-      --indigo-glow: rgba(79, 70, 229, 0.12);
-      --header-bg: rgba(248, 250, 252, 0.85);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color 0.3s ease, color 0.3s ease;
-      overflow-x: hidden;
-    }
-
-    ::selection {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    @media (min-width: 768px) {
-      .container {
-        padding: 0 36px;
-      }
-    }
-
-    /* Cabeçalho Fixo */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      height: 70px;
-      display: flex;
-      align-items: center;
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      border-bottom: 1px solid transparent;
-    }
-
-    .header.scrolled {
-      background: var(--header-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    }
-
-    .header-content {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--indigo));
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: -0.02em;
-      box-shadow: 0 4px 12px var(--accent-glow);
-    }
-
-    .brand-name {
-      font-weight: 700;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-link {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--text-dim);
-      padding: 6px 14px;
-      border-radius: 8px;
-      transition: color 0.2s, background-color 0.2s;
-    }
-
-    .nav-link:hover {
-      color: var(--text);
-      background: var(--bg-surface);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: 12px;
-    }
-
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .icon-btn:hover {
-      color: var(--text);
-      border-color: var(--border-hover);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
-
-    .icon-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .menu-toggle {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: var(--bg-card);
-        border-bottom: 1px solid var(--border);
-        padding: 16px 24px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-      }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-link {
-        padding: 10px 14px;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      padding: 140px 0 80px;
-      overflow: hidden;
-    }
-
-    .hero-glow-1 {
-      position: absolute;
-      top: -100px;
-      right: -80px;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-      pointer-events: none;
-      filter: blur(80px);
-      z-index: 0;
-    }
-
-    .hero-glow-2 {
-      position: absolute;
-      bottom: -60px;
-      left: -100px;
-      width: 450px;
-      height: 450px;
-      background: radial-gradient(circle, var(--indigo-glow) 0%, transparent 70%);
-      pointer-events: none;
-      filter: blur(80px);
-      z-index: 0;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 720px;
-    }
-
-    .hero-title {
-      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
-      font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      color: var(--text);
-      margin-bottom: 18px;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(1.02rem, 2vw, 1.2rem);
-      color: var(--text-dim);
-      line-height: 1.65;
-      margin-bottom: 32px;
-      max-width: 640px;
-    }
-
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: all 0.22s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-play {
-      background: var(--accent);
-      color: #06090e;
-      box-shadow: 0 4px 16px var(--accent-glow);
-    }
-
-    .btn-play:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 6px 24px var(--accent-glow);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    /* Seções */
-    .section {
-      padding: 64px 0;
-      position: relative;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text);
-      margin-bottom: 24px;
-    }
-
-    .card-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-    }
-
-    @media (max-width: 640px) {
-      .card-box {
-        padding: 24px;
-      }
-    }
-
-    .app-name {
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .app-description {
-      font-size: 15.5px;
-      color: var(--text-dim);
-      line-height: 1.65;
-      margin-bottom: 28px;
-      max-width: 720px;
-    }
-
-    .app-bullets {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      margin-bottom: 28px;
-    }
-
-    @media (min-width: 768px) {
-      .app-bullets {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .app-bullet {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .app-bullet h4 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .app-bullet p {
-      font-size: 13.5px;
-      color: var(--text-dim);
-      line-height: 1.6;
-    }
-
-    .features-line {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: var(--accent);
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-    }
-
-    .app-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Lista Privacidade */
-    .privacy-list {
-      list-style: disc;
-      padding-left: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      color: var(--text-dim);
-      font-size: 15px;
-    }
-
-    .privacy-list a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Sobre */
-    .about-text {
-      font-size: 15.5px;
-      color: var(--text-dim);
-      line-height: 1.65;
-      margin-bottom: 16px;
-      max-width: 700px;
-    }
-
-    .about-meta {
-      font-size: 14.5px;
-      color: var(--text-dim);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .about-meta a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Rodapé */
-    .footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg-surface);
-      padding: 48px 0 36px;
-      margin-top: 40px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 24px;
-      margin-bottom: 24px;
-      font-size: 14px;
-    }
-
-    .footer-links a {
-      color: var(--text);
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent);
-    }
-
-    .footer-links span {
-      color: var(--text-dim);
-      font-weight: 400;
-    }
-
-    .footer-notices {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Cabeçalho -->
   <header class="header" id="mainHeader">
     <div class="container header-content">
       <a href="#inicio" class="brand">
-        <div class="brand-avatar">JP</div>
-        <span class="brand-name">Jonas Passarela</span>
+        <img src="/favicon.svg" alt="" width="36" height="36">
+        <span>Jonas Passarela</span>
       </a>
 
-      <nav class="nav">
+      <nav class="nav" aria-label="Principal">
         <div class="nav-links" id="navLinks">
-          <a href="#aplicativo" class="nav-link">Aplicativo</a>
-          <a href="#privacidade" class="nav-link">Privacidade</a>
-          <a href="#sobre" class="nav-link">Sobre</a>
-          <a href="#contato" class="nav-link">Contato</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#processo">Como trabalho</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
         </div>
-
-        <div class="header-actions">
-          <button class="icon-btn" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">
-            <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
-          </button>
-
-          <a href="https://github.com/jonaspassarela" target="_blank" rel="noopener noreferrer" class="icon-btn" title="GitHub" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-            </svg>
-          </a>
-
-          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M4 6h16M4 12h16M4 18h16"/>
-            </svg>
-          </button>
-        </div>
+        <button class="icon-btn js-only" id="themeToggle" type="button" title="Alternar tema" aria-label="Alternar tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+        <button class="icon-btn menu-toggle js-only" id="menuToggle" type="button" aria-label="Abrir menu" aria-controls="navLinks" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
 
-    <!-- Hero -->
     <section class="hero" id="inicio">
-      <div class="hero-glow-1"></div>
-      <div class="hero-glow-2"></div>
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-title">Aplicativos Android feitos por Jonas Passarela</h1>
-          <p class="hero-subtitle">
-            Desenvolvedor independente no Brasil. Meu app atual é o Magic Deck Master, para jogadores de Magic: The Gathering.
-          </p>
-          <div class="hero-ctas">
-            <a href="https://play.google.com/store/apps/details?id=com.jpassarela.magicdeckmaster" target="_blank" rel="noopener noreferrer" class="btn btn-play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.347-.384-.555-.91-.555-1.536V3.35c0-.626.208-1.152.554-1.536zm11.391 11.393l2.259 2.259-11.75 6.786 9.491-9.045zm0-2.414L5.509 1.748l11.75 6.786-2.259 2.259zm1.207 1.207l3.879 2.24c.731.423.731 1.111 0 1.534l-3.879 2.24-2.121-2.121 2.121-2.093z"/>
-              </svg>
-              Ver na Google Play
-            </a>
-            <a href="/magic-deck-master/privacy.html" class="btn btn-secondary">Política de privacidade</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Jonas Passarela · Desenvolvedor de apps Android e sites</p>
+          <h1>Um site para o seu cliente te achar e te chamar</h1>
+          <p class="lead">Faço sites para pequenos negócios, pensados primeiro para o celular, com botão direto para o WhatsApp. Também crio apps Android.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a class="btn btn-ghost" href="#contato">Fale comigo</a>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Aplicativo -->
-    <section class="section" id="aplicativo">
-      <div class="container">
-        <h2 class="section-title">Aplicativo</h2>
-        <div class="card-box">
-          <h3 class="app-name">Magic Deck Master</h3>
-          <p class="app-description">
-            Gerencie sua coleção, monte decks, escaneie cartas com a câmera e acompanhe a vida no jogo. Gratuito, com anúncios. Uma compra única opcional (PRO) remove os anúncios.
-          </p>
-
-          <div class="app-bullets">
-            <div class="app-bullet">
-              <h4>1. Scanner de cartas</h4>
-              <p>Reconhece o nome da carta pela câmera, no próprio aparelho. As imagens não são salvas nem enviadas.</p>
-            </div>
-            <div class="app-bullet">
-              <h4>2. Preços de referência</h4>
-              <p>Preço em dólar da Scryfall e uma estimativa em reais, calculada com câmbio fixo (valor aproximado). Para ver o preço real nas lojas brasileiras, o app abre a LigaMagic.</p>
-            </div>
-            <div class="app-bullet">
-              <h4>3. Seus dados no seu aparelho</h4>
-              <p>Coleção, decks e lista de desejos ficam guardados no celular, sem criar conta. Para fazer backup, exporte um arquivo e guarde onde preferir.</p>
-            </div>
-          </div>
-
-          <div class="features-line">
-            Inventário · Lista de desejos · Montador de decks · Curva de mana · Contador de vida
-          </div>
-
-          <div class="app-cta-row">
-            <a href="https://play.google.com/store/apps/details?id=com.jpassarela.magicdeckmaster" target="_blank" rel="noopener noreferrer" class="btn btn-play">
-              <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.609 1.814L13.793 12 3.61 22.186c-.347-.384-.555-.91-.555-1.536V3.35c0-.626.208-1.152.554-1.536zm11.391 11.393l2.259 2.259-11.75 6.786 9.491-9.045zm0-2.414L5.509 1.748l11.75 6.786-2.259 2.259zm1.207 1.207l3.879 2.24c.731.423.731 1.111 0 1.534l-3.879 2.24-2.121-2.121 2.121-2.093z"/>
-              </svg>
-              Instalar pela Google Play
-            </a>
-            <a href="/magic-deck-master/index.html" class="btn btn-secondary">Sobre o app</a>
-            <a href="/magic-deck-master/privacy.html" class="btn btn-secondary">Política de privacidade</a>
-            <a href="/magic-deck-master/terms.html" class="btn btn-secondary">Termos de uso</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Seção Privacidade em resumo -->
-    <section class="section" id="privacidade">
-      <div class="container">
-        <h2 class="section-title">Privacidade em resumo</h2>
-        <div class="card-box">
-          <ul class="privacy-list">
-            <li>Sem conta e sem cadastro.</li>
-            <li>A câmera é usada só no scanner; as imagens não são salvas nem enviadas.</li>
-            <li>A versão gratuita mostra anúncios do Google AdMob, que podem usar o ID de publicidade do aparelho. A compra PRO remove os anúncios.</li>
-            <li>O app usa serviços de terceiros: Scryfall (dados e imagens de cartas) e Google (anúncios, compras e, quando necessário, tradução de textos de cartas).</li>
-            <li>Detalhes completos na <a href="/magic-deck-master/privacy.html">política de privacidade</a>.</li>
+          <ul class="badges">
+            <li>App na Google Play</li>
+            <li>Sites feitos para o celular</li>
+            <li>Domínio no seu nome</li>
           </ul>
         </div>
+        <div class="hero-phones">
+          <figure class="phone phone-back">
+            <img src="/assets/img/mdm-captura-5.webp" alt="Contador de vida do Magic Deck Master para até 6 jogadores" width="540" height="960">
+          </figure>
+          <figure class="phone phone-front">
+            <img src="/assets/img/mdm-captura-1.webp" alt="Tela do Magic Deck Master com a busca de cartas em português" width="540" height="960">
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Seção Sobre -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>O que eu faço</h2>
+          <p>Do site do seu comércio ao app no celular.</p>
+        </header>
+        <div class="grid grid-3">
+          <article class="card service reveal">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M2.5 9h19M6 6.5h.01M9 6.5h.01"/>
+            </svg>
+            <h3>Sites para pequenos negócios</h3>
+            <p>Para quem vende, atende ou agenda pelo WhatsApp.</p>
+            <ul class="check-list">
+              <li><strong>Página rápida:</strong> uma página com serviços, fotos, horário, botão de WhatsApp e "Ver no mapa".</li>
+              <li><strong>Site completo:</strong> algumas páginas para explicar melhor serviços, equipe e estrutura.</li>
+              <li><strong>Cardápio digital:</strong> seu cliente escolhe os itens e envia o pedido pronto para o seu WhatsApp. Sem pagamento online no site.</li>
+            </ul>
+            <a class="btn btn-primary" href="#contato">Quero um site</a>
+          </article>
+          <article class="card service reveal">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/>
+            </svg>
+            <h3>Apps Android</h3>
+            <p>Crio e publico meus próprios apps. O primeiro é o Magic Deck Master, disponível na Google Play.</p>
+            <a class="btn btn-ghost" href="#projetos">Conhecer o app</a>
+          </article>
+          <article class="card service reveal">
+            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5a2.1 2.1 0 0 0 3 3l5.7-5.7a4 4 0 0 0 5.3-5.3l-2.8 2.8-2.7-.3-.3-2.7z"/>
+            </svg>
+            <h3>Manutenção</h3>
+            <p>Mudou o horário, o preço ou as fotos? No primeiro mês depois da entrega, ajustes dentro do pacote não têm custo. Depois, você pede mudanças avulsas ou escolhe um plano mensal opcional.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Projetos</h2>
+        </header>
+
+        <span id="aplicativo"></span>
+        <article class="card app-card reveal">
+          <div class="app-info">
+            <div class="app-title">
+              <img src="/assets/img/mdm-icone.webp" alt="Ícone do Magic Deck Master" width="192" height="192" loading="lazy">
+              <div>
+                <p class="tag">App Android · Google Play</p>
+                <h3>Magic Deck Master</h3>
+              </div>
+            </div>
+            <p>Gerencie sua coleção, monte decks, escaneie cartas com a câmera e acompanhe a vida no jogo. Gratuito, com anúncios. Uma compra única opcional (PRO) remove os anúncios.</p>
+            <ul class="feature-list">
+              <li><strong>Scanner de cartas</strong> Reconhece o nome da carta pela câmera, no próprio aparelho. As imagens não são salvas nem enviadas.</li>
+              <li><strong>Preços de referência</strong> Preço em dólar da Scryfall e uma estimativa em reais com a cotação recente do dólar (Banco Central; reserva no Frankfurter). São valores aproximados, não preços de loja. Um link abre a LigaMagic no navegador.</li>
+              <li><strong>Seus dados no seu aparelho</strong> Coleção, decks e lista de desejos ficam guardados no celular, sem criar conta. Para fazer backup, exporte um arquivo e guarde onde preferir.</li>
+            </ul>
+            <p class="features-line">Inventário · Lista de desejos · Montador de decks · Curva de mana · Contador de vida</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.jpassarela.magicdeckmaster" target="_blank" rel="noopener noreferrer">Instalar pela Google Play</a>
+              <a class="btn btn-ghost" href="/magic-deck-master/index.html">Sobre o app</a>
+              <a class="btn btn-text" href="/magic-deck-master/privacy.html">Política de privacidade</a>
+              <a class="btn btn-text" href="/magic-deck-master/terms.html">Termos de uso</a>
+            </div>
+          </div>
+          <div class="app-shots" role="group" aria-label="Capturas de tela do app">
+            <img src="/assets/img/mdm-captura-1.webp" alt="Tela de busca do Magic Deck Master com cartas em português" width="540" height="960" loading="lazy">
+            <img src="/assets/img/mdm-captura-5.webp" alt="Contador de vida do Magic Deck Master para até 6 jogadores" width="540" height="960" loading="lazy">
+          </div>
+          <div class="privacy-summary">
+            <span id="privacidade"></span>
+            <h4>Privacidade em resumo</h4>
+            <ul>
+              <li>Sem conta e sem cadastro.</li>
+              <li>A câmera é usada só no scanner; as imagens não são salvas nem enviadas.</li>
+              <li>A versão gratuita mostra anúncios do Google AdMob, que podem usar o ID de publicidade, o endereço IP (com localização aproximada) e dados técnicos do aparelho. A compra PRO remove os anúncios.</li>
+              <li>O app usa serviços de terceiros: Scryfall (cartas, imagens e os nomes lidos pelo scanner), Google (anúncios, compras, tradução de textos de cartas e, no scanner a partir da 1.0.40, o ML Kit, que envia dados técnicos) e Banco Central ou Frankfurter (cotação do dólar).</li>
+              <li>Detalhes completos na <a href="/magic-deck-master/privacy.html">política de privacidade</a>.</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="subhead reveal">
+          <h3>Sites de exemplo</h3>
+          <p>Veja como o site de um comércio pode ficar. Os negócios abaixo são fictícios.</p>
+          <p class="ai-note">Imagens ilustrativas feitas por IA.</p>
+        </div>
+        <div class="grid grid-3">
+          <figure class="card site-card reveal">
+            <div class="site-shot">
+              <img src="/assets/img/exemplo-alimentacao.webp" alt="Projeto de exemplo de site para uma lancheria fictícia, na tela do celular" width="585" height="1266" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="seal">Projeto de exemplo</span>
+              <strong>Lancheria Foguete Lilás</strong>
+              <span>Alimentação: destaques da casa, horário e botão para pedir no WhatsApp.</span>
+            </figcaption>
+          </figure>
+          <figure class="card site-card reveal">
+            <div class="site-shot">
+              <img src="/assets/img/exemplo-pet.webp" alt="Projeto de exemplo de site para um pet shop fictício, na tela do celular" width="585" height="1266" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="seal">Projeto de exemplo</span>
+              <strong>Pet Shop Focinho Lunar</strong>
+              <span>Pet shop: serviços, horário e botão para agendar no WhatsApp.</span>
+            </figcaption>
+          </figure>
+          <figure class="card site-card reveal">
+            <div class="site-shot">
+              <img src="/assets/img/exemplo-oficina.webp" alt="Projeto de exemplo de site para uma oficina fictícia, na tela do celular" width="585" height="1266" loading="lazy">
+            </div>
+            <figcaption>
+              <span class="seal">Projeto de exemplo</span>
+              <strong>Mecânica Rota Centro</strong>
+              <span>Oficina: serviços, "Ver no mapa" e botão para pedir orçamento.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="processo">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Como trabalho</h2>
+        </header>
+        <ol class="steps">
+          <li class="reveal">
+            <h3>Conversa</h3>
+            <p>Você me conta o que o seu negócio faz e como os clientes te procuram.</p>
+          </li>
+          <li class="reveal">
+            <h3>Proposta</h3>
+            <p>Mando por escrito o que entra, o preço e o prazo. Só começo com o seu sim.</p>
+          </li>
+          <li class="reveal">
+            <h3>Criação</h3>
+            <p>Monto o site com as suas informações e fotos. Você vê e pede ajustes antes de publicar.</p>
+          </li>
+          <li class="reveal">
+            <h3>Entrega e ajustes</h3>
+            <p>O site vai ao ar. O domínio e a hospedagem ficam em contas no seu nome, e o domínio tem uma taxa anual paga por você direto ao Registro.br.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="ferramentas">
+      <div class="container">
+        <header class="section-head reveal">
+          <h2>Ferramentas</h2>
+          <p>O que uso no dia a dia:</p>
+        </header>
+        <ul class="chips reveal">
+          <li>Android</li>
+          <li>Capacitor</li>
+          <li>TypeScript</li>
+          <li>HTML/CSS</li>
+          <li>Git e GitHub</li>
+          <li>Google Play Console</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="section" id="sobre">
       <div class="container">
-        <h2 class="section-title">Jonas Passarela</h2>
-        <div class="card-box">
-          <p class="about-text">
-            Desenvolvedor independente no Brasil. Crio aplicativos Android práticos e transparentes sobre o que fazem com os seus dados.
-          </p>
-          <div class="about-meta">
-            <p>Contato: <a href="mailto:jonaspassarela@gmail.com">jonaspassarela@gmail.com</a>. Suporte e pedidos de privacidade respondidos em até 30 dias corridos.</p>
-            <p>GitHub: <a href="https://github.com/jonaspassarela" target="_blank" rel="noopener noreferrer">https://github.com/jonaspassarela</a></p>
+        <div class="card about reveal">
+          <img class="portrait" src="/assets/img/jonas-passarela.webp" alt="Jonas Passarela" width="600" height="600" loading="lazy">
+          <div>
+            <h2>Sobre</h2>
+            <p>Sou o Jonas Passarela, desenvolvedor independente em Viamão (RS). Faço sites para pequenos negócios e crio aplicativos Android práticos e transparentes sobre o que fazem com os seus dados. Gosto de coisa simples: que abre no celular, é fácil de usar e resolve.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact">
+        <header class="section-head reveal">
+          <h2>Vamos conversar</h2>
+          <p>Quer um site para o seu negócio? Me conte o nome do comércio e o que você precisa.</p>
+        </header>
+        <div class="contact-grid reveal">
+          <a class="contact-btn contact-main" href="https://instagram.com/jppassarela" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>
+            <span><strong>Chamar no Instagram</strong> @jppassarela</span>
+          </a>
+          <a class="contact-btn" href="mailto:jonaspassarela@gmail.com?subject=Site%20para%20o%20meu%20neg%C3%B3cio">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+            <span><strong>Enviar e-mail</strong> jonaspassarela@gmail.com</span>
+          </a>
+          <a class="contact-btn" href="https://github.com/jonaspassarela" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.5 8-5 4 5 4M15.5 8l5 4-5 4"/></svg>
+            <span><strong>Ver GitHub</strong> jonaspassarela</span>
+          </a>
+        </div>
+        <p class="support-note"><strong>Suporte do app Magic Deck Master:</strong> Suporte e pedidos de privacidade respondidos em até 30 dias corridos.</p>
       </div>
     </section>
 
   </main>
 
-  <!-- Seção Legal / Rodapé -->
-  <footer class="footer" id="contato">
+  <footer class="footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="/magic-deck-master/privacy.html">Política de privacidade</a>
-        <a href="/magic-deck-master/terms.html">Termos de uso</a>
-        <a href="/app-ads.txt">app-ads.txt <span>(arquivo de verificação do AdMob)</span></a>
-        <a href="/magic-deck-master/index.html">Magic Deck Master</a>
-        <a href="https://play.google.com/store/apps/details?id=com.jpassarela.magicdeckmaster" target="_blank" rel="noopener noreferrer">Google Play</a>
-      </div>
-
+      <ul class="footer-links">
+        <li><a href="/magic-deck-master/privacy.html">Privacidade do app</a></li>
+        <li><a href="/magic-deck-master/terms.html">Termos do app</a></li>
+        <li><a href="/app-ads.txt">app-ads.txt <span>(arquivo de verificação do AdMob)</span></a></li>
+        <li><a href="/magic-deck-master/index.html">Magic Deck Master</a></li>
+        <li><a href="https://play.google.com/store/apps/details?id=com.jpassarela.magicdeckmaster" target="_blank" rel="noopener noreferrer">Google Play</a></li>
+      </ul>
       <div class="footer-notices">
         <p>Magic Deck Master é conteúdo de fã não oficial, permitido pela Wizards of the Coast Fan Content Policy. Não é aprovado nem endossado pela Wizards. Magic: The Gathering, seus símbolos e artes são marcas e direitos da Wizards of the Coast LLC / Hasbro.</p>
         <p>Google Play e o logotipo do Google Play são marcas registradas da Google LLC.</p>
+        <p>Este site não usa cookies, anúncios nem estatísticas de visita. Se você trocar o tema (claro ou escuro), a escolha fica salva só no seu navegador. A hospedagem é o GitHub Pages, do GitHub, que registra o endereço IP de quem visita, por segurança, e pode processar dados fora do Brasil. Se você me chamar por e-mail ou Instagram, uso o que enviar só para responder, preparar a proposta e, se fecharmos, fazer o serviço. Para ver, corrigir ou apagar o que me enviou, escreva para o e-mail de contato. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">Privacidade do GitHub</a></p>
         <p>© 2026 Jonas Passarela.</p>
       </div>
     </div>
   </footer>
-
-  <script src="/assets/site.js"></script>
-
 </body>
 </html>

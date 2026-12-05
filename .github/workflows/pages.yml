@@ -32,11 +32,17 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp --parents \
+          cp -r --parents \
             index.html \
+            404.html \
             privacy.html \
             app-ads.txt \
-            assets/site.js \
+            robots.txt \
+            sitemap.xml \
+            favicon.svg \
+            favicon.ico \
+            apple-touch-icon.png \
+            assets \
             magic-deck-master/index.html \
             magic-deck-master/privacy.html \
             magic-deck-master/terms.html \
